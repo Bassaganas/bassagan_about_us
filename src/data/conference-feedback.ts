@@ -387,5 +387,136 @@ A bit chaotic since what was originally a 7-8-hour session was condensed to 4 ho
 Best Session ever
 
 Recurring theme across the comments: the material was built for a full day and condensed into a short slot.`
+    },
+    {
+        conference: "HUSTEF",
+        year: 2026,
+        date: "October 2026",
+        award: {
+            category: "Attendee rating",
+            title: "One Agent to Watch Them All: Building an AI Test Monitor (feedback form title: One Agent To Rule Them All: MCPs)",
+            averageRating: 4.92,
+            respondents: 13
+        },
+        outstandingQuotes: [
+            "Utilized very well the lore and the code parts to teach a modern architecture. Even though I am a beginner in coding I could understand and follow through.",
+            "The presenting style of Paula, she were extremely helpful, and the course were well detailed, and has practical outcome (Roland Mayer, Senior Software Developer, evosoft / Siemens, agreed to be named)",
+            "The story (LOTR) helped a lot to understand the working the agents, orchestrator, MCP servers.",
+            "The energy of the teacher was really nice and she was supportive. It was obvious that Paula is passionate about the topic.",
+            "I liked the comparison to Lord of the Rings as it was easier to retain and understand the information."
+        ],
+        rawFeedback: `Paula's own feedback form, full-day tutorial, 6 October 2026, Budapest. 13 responses, overall rating out of 5: twelve 5s and one 4 (average 4.92).
+Columns: timestamp | session | rating | then five yes/no questions | what did you like most | what could be improved | may we quote you | name and role.
+
+06/10/2026 16:20:39 | One Agent To Rule Them All: MCPs | 5 | Yes | Yes | Yes | Yes | Yes | Lotr and examples | | Yes, anonymously |
+06/10/2026 16:21:08 | One Agent To Rule Them All: MCPs | 4 | Yes | Yes | It could be better | No | Maybe | The theory behind it | For me it could be a half day only with mostly theory | Yes, anonymously |
+06/10/2026 16:21:10 | One Agent To Rule Them All: MCPs | 5 | Yes | Yes | Yes | Yes | Yes | | | Yes, anonymously |
+06/10/2026 16:21:35 | One Agent To Rule Them All: MCPs | 5 | Yes | Yes | Yes | Yes | Yes | | | Yes, anonymously |
+06/10/2026 16:21:48 | One Agent To Rule Them All: MCPs | 5 | Yes | Yes | Yes | Yes | Yes | | | No |
+06/10/2026 16:22:14 | One Agent To Rule Them All: MCPs | 5 | Yes | Yes | Yes | Yes | Yes | I liked the comparison to Lord of the Rings as it was easier to retain and understand the information. | - | Yes, anonymously |
+06/10/2026 16:22:33 | One Agent To Rule Them All: MCPs | 5 | Yes | Yes | Yes | Yes | Yes | The presenting style of Paula, she were extremely helpful, and the course were well detailed, and has practical outcome | The lenght, it could be a bit tighter on time | Yes, with my name | Roland Mayer, Senior Software Developer, evosoft / Siemens
+06/10/2026 16:22:38 | One Agent To Rule Them All: MCPs | 5 | Yes | Yes | Yes | Yes | Yes | Utilized very well the lore and the code parts to teach a modern architecture. Even though I am a beginner in coding I could understand and follow through. | | Yes, anonymously |
+06/10/2026 16:22:56 | One Agent To Rule Them All: MCPs | 5 | Yes | Yes | Yes | Yes | Yes | The approach of presenting and the interaction with the speaker | Everything was great | Yes, anonymously |
+06/10/2026 16:23:51 | One Agent To Rule Them All: MCPs | 5 | Yes | Yes | Yes | Yes | Yes | The story (LOTR) helped a lot to understand the working the agents, orchestrator, MCP servers. | | Yes, anonymously |
+06/10/2026 16:24:21 | One Agent To Rule Them All: MCPs | 5 | Yes | Yes | Yes | Yes | Yes | The idea to solve a "real" testing problem. | Two days would be better for this great content understand better everything. | Yes, with my name | Tibor Kompasz, TE, evosoft
+06/10/2026 16:25:00 | One Agent To Rule Them All: MCPs | 5 | Yes | Yes | Yes | Yes | Yes | The energy of the teacher was really nice and she was supportive. It was obvious that Paula is passionate about the topic. | As a non-technical backgrounded person, I sometimes got lost in the implementation/hands-on session. I think a slower-paced approach might help me, but I fully understand that this is not easy to do with the whole group where different people have different level of knowledge | Yes, anonymously |
+06/10/2026 16:30:32 | One Agent To Rule Them All: MCPs | 5 | Yes | Yes | No | Yes | Yes | Paula's way to explain things and to show how everything is connected without the need to code everything from scratch. It was really nice to attend and to get an idea of how it could work. | Sometimes it was a bit fast and not so easy to follow for beginners. Yes, there was no need to code but copy-pasting code snippets also takes time and we need time to make notes, think through and remember as well. | Yes, anonymously | Sr. SW Quality Engineer
+
+Recurring theme: the LOTR story makes the architecture easy to retain; beginners found the hands-on pace fast.`
+    },
+    {
+        conference: "AutomationSTAR",
+        year: 2026,
+        date: "November 2026",
+        award: {
+            category: "Top-Rated Tutorial",
+            title: "Tut B - One Agent to Watch Them All: Building an AI Test Monitor",
+            averageRating: 9.33,
+            respondents: 18,
+            maxRating: 10
+        },
+        outstandingQuotes: [
+            "The tutorial was very well prepared and structured. The topic was explained in a clear, engaging, and entertaining way. I especially enjoyed the humorous Lord of the Rings references, which made the session even more enjoyable. The examples and explanations were easy to understand and helped make the content accessible. Everything was well thought out and prepared. Overall, it was a great tutorial – informative, engaging, and fun!",
+            "I've really enjoyed Paula's tutorial. All the materials were well prepared, pacing was comfortable and an extra ❤️ for the LotR references in a gorgeous presentation.",
+            "Loved the presentation, clear instructions. Safe space created where we could get any help"
+        ],
+        rawFeedback: `Email from Siobhán Hunt (Programme Manager), 18 Nov 2026, "BEST OF AutomationSTAR 2026":
+
+BEST OF AutomationSTAR 2026
+
+Best Tutorial Onsite - Tut C - Poison Kills Poison: AI Tests AI - Gaurav Khurana
+Track Session - T12 - Mr. Bond: It Takes an Agent to Test an Agent – Adam Sandman
+Deep Dive: - DD4 - AI Metrics: When Numbers Hide Real Risk - Maryna Didkovska
+
+Sessions were evaluated using a 1-10 basis
+** Please note – sessions must have over 15 votes onsite to be eligible for awards.
+
+We categorize sessions by the following standards:
+9.00 – 10.00    Outstanding
+800 – 8.99        Excellent
+7.00 – 7.99       Good
+6.00 – 6.99       Average
+Under 6.00      Below Expected Minimum Standard'
+
+Your Score – 9.33
+Respondents = 18
+
+@Paula Bassagañas – you had less votes than 15 at the time this was pulled for the award "Best Tutorial" onsite.  For your reference - you have since passed Gaurav on the scores and are now top scored tutorial.
+
+Session Feedback –
+
+Loved the presentation, clear instructions. Safe space created where we could get any help
+Funny storyline and good technical level. However the speed and jumping between different pages in the environment setup made me lose track and I was left behind(even if speaker stated early not to leave anyone behind)
+A good presentation and a great speaker. It started off a bit too slow, but then the pace picked up significantly and felt a bit like a 'copy-paste' rush. Overall, I'm satisfied. Thank you!
+The tutorial was very well prepared and structured. The topic was explained in a clear, engaging, and entertaining way. I especially enjoyed the humorous Lord of the Rings references, which made the session even more enjoyable. The examples and explanations were easy to understand and helped make the content accessible. Everything was well thought out and prepared. Overall, it was a great tutorial – informative, engaging, and fun!
+Nice session but too fast because of lack if time.
+Very nice presentation, but way too much content to properly consume
+I've really enjoyed Paula's tutorial. All the materials were well prepared, pacing was comfortable and an extra ❤️ for the LotR references in a gorgeous presentation.
+"Very accessible workshop with a interesting climax.  Good presentation."
+
+Follow-up, 19 Nov 2026 (Siobhán, on how to feature it on the website): "Top-Rated Tutorial" after final feedback, on your website – may be more apt. Alan Doheny (graphic designer) and Siobhán will think about a badge and get back.
+Do not call it "Best Tutorial Award 2026": the onsite award went to Gaurav Khurana.`
+    },
+    {
+        conference: "AutomationSTAR",
+        year: 2026,
+        date: "November 2026",
+        award: {
+            category: "Outstanding",
+            title: "T6 - Speak Friend and Enter: What Testers Need to Know About MCPs",
+            averageRating: 9.43,
+            respondents: 14,
+            maxRating: 10
+        },
+        outstandingQuotes: [
+            "Always love your talks. Inspired me to change some of our running experiments and I will most definitely run a few sessions using testingfantasy.com for my team",
+            "Very dynamic, attractive visual presentation slides. Practical approach. Apart from knowing well the subject and being experienced at it, she is an experienced talker and was able to keep the interest of the audience.",
+            "Best presentation ever!"
+        ],
+        rawFeedback: `Email from Siobhán Hunt, 19 Nov 2026, "BEST OF AutomationSTAR 2026 - Track Feedback":
+
+Best Tutorial Onsite - Tut C - Poison Kills Poison: AI Tests AI - Gaurav Khurana
+Track Session - T12 - Mr. Bond: It Takes an Agent to Test an Agent – Adam Sandman
+Deep Dive: - DD4 - AI Metrics: When Numbers Hide Real Risk - Maryna Didkovska
+
+Sessions were evaluated using a 1-10 basis
+** Please note – sessions must have over 15 votes onsite to be eligible for awards.
+
+T6 - Speak Friend and Enter: What Testers Need to Know About MCPs - Paula Bassagañas
+Your Score – 9.43
+Respondents = 14
+
+Amazing story telling!
+Animations in the presentation were great. The speed of the talk was slightly too fast for me, since it's new material for me it was hard to follow.
+Best presentation ever!
+Really good, engaging session with valuable details from practice!
+Always love your talks. Inspired me to change some of our running experiments and I will most definitely run a few sessions using testingfantasy.com for my team
+Most interesting talk so far!
+Great storytelling!
+Lovely presentation and educational !
+Very dynamic, attractive visual presentation slides. Practical approach. Apart from knowing well the subject and being experienced at it, she is an experienced talker and was able to keep the interest of the audience.
+Interesting presentation. I want to learn more about mcps.
+
+Well done once again Paula – lovely feedback.`
     }
 ];

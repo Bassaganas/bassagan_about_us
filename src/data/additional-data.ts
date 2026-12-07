@@ -7,6 +7,8 @@ export type EventItem = {
     country?: string;
     description: string;
     link?: string;
+    /** Organiser's logo, shown beside the title. Add the file name to src/lib/images.ts too. */
+    logo?: string;
 };
 
 export type PhotoItem = {
@@ -33,37 +35,52 @@ export type TestimonialItem = {
 
 export const upcomingEventsData: EventItem[] = [
     {
-        date: "October 6-8, 2026",
-        title: "HUSTEF 2026",
-        location: "Budapest, Hungary",
-        city: "Budapest",
-        country: "Hungary",
-        description: "One Agent to Watch Them All: Building an AI Test Monitor. A full-day, hands-on tutorial framed in a Lord of the Rings narrative.",
-        link: "https://hustef.com/paula-bassaganas_2026/"
+        date: "March 3-4, 2027",
+        title: "Test Automation Days 2027",
+        location: "Hilversum, Netherlands",
+        city: "Hilversum",
+        country: "Netherlands",
+        description: "One Agent to Watch Them All: Building an AI Test Monitor. A three-hour, hands-on workshop on the first day of the conference.",
+        link: "https://www.testautomationdays.com/"
     },
     {
-        date: "October 27-28, 2026",
-        title: "VLC Testing 2026",
-        location: "Valencia, Spain",
-        city: "Valencia",
-        country: "Spain",
-        description: "Testus Patronus: No es magia, es IA con contexto. Main stage, day one of Spain's largest software testing festival.",
-        link: "https://www.vlctesting.es/programa"
+        date: "April 8, 2027",
+        title: "TAPOST Next 2027",
+        location: "Riga, Latvia",
+        city: "Riga",
+        country: "Latvia",
+        description: "One Agent to Watch Them All: Building an AI Test Monitor. A hands-on workshop building an MCP-powered agent that watches CI/CD pipelines, plus a short talk in the morning session.",
+        link: "https://www.tapost.org/paula-bassaganas-odena/",
+        logo: "/images/tapost_logo.webp"
     },
     {
-        date: "November 4-5, 2026",
-        title: "AutomationSTAR 2026",
-        location: "Antwerp, Belgium",
-        city: "Antwerp",
-        country: "Belgium",
-        description: "One Agent to Watch Them All. Tutorial B on the morning of 4 November.",
-        link: "https://automation.eurostarsoftwaretesting.com/conference/2026/programme/"
+        date: "May 11-14, 2027",
+        title: "EuroSTAR 2027",
+        location: "Copenhagen, Denmark",
+        city: "Copenhagen",
+        country: "Denmark",
+        description: "The Return of the Tester: Orchestrating the AI Rebel Fleet. Full-day tutorial with Charly Koch on 11 May: a fleet of small, specialised AI agents for planning, Playwright tests and review, with the tester as the commander.",
+        link: "https://conference.eurostarsoftwaretesting.com/event/2027/the-return-of-the-tester-orchestrating-the-ai-rebel-fleet/"
     }
 ];
 
 export const photosData: PhotoItem[] = [
     // Reorganized to show variety in each set of 8 photos
     // Set 1: Mix of conferences, professional, work, and equipment
+    {
+        src: "/images/hustef_2026_1.webp",
+        alt: "Paula Bassagañas pointing at an agent run on the big screen at HUSTEF 2026",
+        caption: "One Agent to Watch Them All at HUSTEF 2026",
+        link: {
+            url: "https://hustef.com/paula-bassaganas_2026/",
+            label: "View Conference Details"
+        }
+    },
+    {
+        src: "/images/hustef_2026_2.webp",
+        alt: "A full-day tutorial room at HUSTEF 2026 in Budapest, every attendee working on a laptop",
+        caption: "Full-day tutorial at HUSTEF 2026, Budapest"
+    },
     {
         src: "/images/2026_weTestAthens_3.jpg",
         alt: "A full room at WeTest.Athens 2026",
@@ -123,6 +140,11 @@ export const photosData: PhotoItem[] = [
         }
     },
     // Set 2: Mix of conferences, work, equipment, and professional
+    {
+        src: "/images/hustef_2026_3.webp",
+        alt: "Attendees following the hands-on part of the HUSTEF 2026 tutorial",
+        caption: "Hands-on at HUSTEF 2026"
+    },
     {
         src: "/images/automationstar_2024_big.webp",
         alt: "AutomationSTAR 2024 Conference",
@@ -245,8 +267,50 @@ export const testimonialsData: TestimonialItem[] = [
         role: "Principal Performance Engineer",
         company: "SCRM Lidl International Hub"
     },
+    {
+        quote: "The presenting style of Paula, she was extremely helpful, and the course was well detailed and has a practical outcome.",
+        author: "Roland Mayer",
+        role: "Senior Software Developer",
+        company: "evosoft / Siemens"
+    },
     // Anonymous delegate feedback collected by conference organisers
     // (full transcripts live in src/data/conference-feedback.ts)
+    {
+        quote: "Always love your talks. Inspired me to change some of our running experiments and I will most definitely run a few sessions using testingfantasy.com for my team.",
+        author: "Conference delegate",
+        role: "Talk feedback",
+        company: "AutomationSTAR 2026"
+    },
+    {
+        quote: "I've really enjoyed Paula's tutorial. All the materials were well prepared, pacing was comfortable and an extra ❤️ for the LotR references in a gorgeous presentation.",
+        author: "Conference delegate",
+        role: "Tutorial feedback",
+        company: "AutomationSTAR 2026"
+    },
+    {
+        quote: "Utilized very well the lore and the code parts to teach a modern architecture. Even though I am a beginner in coding I could understand and follow through.",
+        author: "Tutorial attendee",
+        role: "Tutorial feedback",
+        company: "HUSTEF 2026"
+    },
+    {
+        quote: "I liked the comparison to Lord of the Rings as it was easier to retain and understand the information.",
+        author: "Tutorial attendee",
+        role: "Tutorial feedback",
+        company: "HUSTEF 2026"
+    },
+    {
+        quote: "The story (LOTR) helped a lot to understand the workings of the agents, orchestrator and MCP servers.",
+        author: "Tutorial attendee",
+        role: "Tutorial feedback",
+        company: "HUSTEF 2026"
+    },
+    {
+        quote: "Very dynamic, attractive visual presentation slides. Practical approach. Apart from knowing well the subject and being experienced at it, she is an experienced talker and was able to keep the interest of the audience.",
+        author: "Conference delegate",
+        role: "Talk feedback",
+        company: "AutomationSTAR 2026"
+    },
     {
         quote: "Best tutorial this year! Great opening energy, and you adapted to the room perfectly. I'm definitely leveraging your Sauron Tower analogy to explain AI.",
         author: "Conference delegate",

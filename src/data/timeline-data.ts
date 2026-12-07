@@ -1,3 +1,26 @@
+/** A delegate rating for one session, as the organiser reported it. */
+export type SessionAward = {
+    category: string;
+    title: string;
+    averageRating: number;
+    respondents: number;
+    rank?: string; // e.g., "2nd"
+    maxRating?: number; // Maximum rating scale (default: 5)
+};
+
+export type SessionFeedback = {
+    award?: SessionAward;
+    quote?: string; // A standout quote from the feedback
+};
+
+/** One session at a conference, for entries that hold more than one. */
+export type Session = {
+    talk: string;
+    /** Shown as a small label above the session, e.g. "Tutorial" or "Track talk". */
+    format?: string;
+    feedback?: SessionFeedback;
+};
+
 export type TimelineItem = {
     date: string;
     title: string;
@@ -9,6 +32,12 @@ export type TimelineItem = {
     company?: string;
     /** Speaking entries: the session title, shown under the conference name. */
     talk?: string;
+    /**
+     * Speaking entries with several sessions at the same conference (a tutorial and a
+     * talk, say). When present it replaces `talk` and `feedback`, and each session
+     * counts as a talk delivered and carries its own rating.
+     */
+    sessions?: Session[];
     /** Speaking entries: the city and country, listed in the hero and counted as reach. */
     city?: string;
     country?: string;
@@ -25,21 +54,102 @@ export type TimelineItem = {
     };
     photo?: string; // Single photo (for backward compatibility)
     photos?: string[]; // Multiple photos (takes precedence over photo if both are present)
-    feedback?: {
-        award?: {
-            category: string;
-            title: string;
-            averageRating: number;
-            respondents: number;
-            rank?: string; // e.g., "2nd"
-            maxRating?: number; // Maximum rating scale (default: 5)
-        };
-        quote?: string; // A standout quote from the feedback
-    };
+    feedback?: SessionFeedback;
 };
 
 export const timelineData: TimelineItem[] = [
     // Past speaking engagements, 2026
+    {
+        date: "November 2026",
+        title: "AutomationSTAR 2026",
+        city: "Antwerp",
+        country: "Belgium",
+        description: "Two sessions on agents and the Model Context Protocol: a hands-on tutorial building an agent that watches CI/CD pipelines and explains failing builds, which was the top-rated tutorial of the conference once all delegate votes were in, and a track talk on what MCP means for testers.",
+        type: 'speaking',
+        tags: ["Conference", "Tutorial", "Talk", "AI Agents", "MCP", "CI/CD"],
+        link: {
+            url: "https://automation.eurostarsoftwaretesting.com/conference/2026/programme/",
+            label: "View Conference Programme"
+        },
+        sessions: [
+            {
+                talk: "One Agent to Watch Them All: Building an AI Test Monitor",
+                format: "Tutorial",
+                feedback: {
+                    award: {
+                        category: "Top-Rated Tutorial",
+                        title: "Tut B - One Agent to Watch Them All: Building an AI Test Monitor",
+                        averageRating: 9.33,
+                        respondents: 18,
+                        maxRating: 10
+                    },
+                    quote: "The tutorial was very well prepared and structured. The topic was explained in a clear, engaging, and entertaining way. I especially enjoyed the humorous Lord of the Rings references. Overall, it was a great tutorial: informative, engaging, and fun!"
+                }
+            },
+            {
+                talk: "Speak Friend and Enter: What Testers Need to Know About MCPs",
+                format: "Track talk",
+                feedback: {
+                    award: {
+                        category: "Outstanding",
+                        title: "T6 - Speak Friend and Enter: What Testers Need to Know About MCPs",
+                        averageRating: 9.43,
+                        respondents: 14,
+                        maxRating: 10
+                    },
+                    quote: "Always love your talks. Inspired me to change some of our running experiments and I will most definitely run a few sessions using testingfantasy.com for my team."
+                }
+            }
+        ]
+    },
+    {
+        date: "October 2026",
+        title: "VLC Testing 2026",
+        city: "Valencia",
+        country: "Spain",
+        talk: "Testus Patronus: No es magia, es IA con contexto",
+        description: "Main stage talk on day one of Spain's largest software testing festival: how a RAG assistant built on your own documentation gives testers answers with company context.",
+        type: 'speaking',
+        tags: ["Conference", "Talk", "Generative AI", "RAG"],
+        link: {
+            url: "https://vlctesting.es/ponencia/testus-patronus-no-es-magia-es-ia-con-contexto/",
+            label: "View Session Details"
+        }
+    },
+    {
+        date: "October 2026",
+        title: "HUSTEF 2026",
+        city: "Budapest",
+        country: "Hungary",
+        talk: "One Agent to Watch Them All: Building an AI Test Monitor",
+        description: "Full-day, hands-on tutorial framed in a Lord of the Rings narrative: attendees built an MCP-powered agent that watches a Jenkins pipeline and reasons about failing builds, all in a browser environment with nothing to install.",
+        type: 'speaking',
+        tags: ["Conference", "Tutorial", "AI Agents", "MCP", "CI/CD"],
+        photos: [
+            "/images/hustef_2026_1.webp",
+            "/images/hustef_2026_2.webp",
+            "/images/hustef_2026_3.webp"
+        ],
+        link: {
+            url: "https://hustef.com/paula-bassaganas_2026/",
+            label: "View Conference Details"
+        },
+        feedback: {
+            award: {
+                category: "Attendee rating",
+                title: "One Agent to Watch Them All: Building an AI Test Monitor",
+                averageRating: 4.92,
+                respondents: 13
+            },
+            quote: "Utilized very well the lore and the code parts to teach a modern architecture. Even though I am a beginner in coding I could understand and follow through."
+        },
+        testimonial: {
+            quote: "The presenting style of Paula, she was extremely helpful, and the course was well detailed and has a practical outcome.",
+            author: "Roland Mayer",
+            role: "Senior Software Developer",
+            company: "evosoft / Siemens"
+        }
+    },
     {
         date: "June 2026",
         title: "EuroSTAR 2026",
