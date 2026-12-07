@@ -1,25 +1,35 @@
 import type { Metadata } from "next";
-import { Inter, Poppins, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 import StructuredData from "@/components/StructuredData";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+// Fonts are self-hosted (latin subsets from Fontsource, OFL licensed) so the
+// build never depends on fetching Google Fonts over the network.
+const inter = localFont({
+  src: "../fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900",
   display: "swap",
+  variable: "--font-inter",
 });
 
-const poppins = Poppins({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
+const poppins = localFont({
+  src: [
+    { path: "../fonts/poppins-latin-400-normal.woff2", weight: "400" },
+    { path: "../fonts/poppins-latin-500-normal.woff2", weight: "500" },
+    { path: "../fonts/poppins-latin-600-normal.woff2", weight: "600" },
+    { path: "../fonts/poppins-latin-700-normal.woff2", weight: "700" },
+  ],
   display: "swap",
   variable: "--font-poppins",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: [
+    { path: "../fonts/jetbrains-mono-latin-400-normal.woff2", weight: "400" },
+    { path: "../fonts/jetbrains-mono-latin-500-normal.woff2", weight: "500" },
+    { path: "../fonts/jetbrains-mono-latin-600-normal.woff2", weight: "600" },
+  ],
   display: "swap",
   variable: "--font-mono",
 });
