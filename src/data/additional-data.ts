@@ -7,6 +7,8 @@ export type EventItem = {
     country?: string;
     description: string;
     link?: string;
+    /** Organiser's logo, shown beside the title. Add the file name to src/lib/images.ts too. */
+    logo?: string;
 };
 
 export type PhotoItem = {
@@ -48,7 +50,8 @@ export const upcomingEventsData: EventItem[] = [
         city: "Riga",
         country: "Latvia",
         description: "One Agent to Watch Them All: Building an AI Test Monitor. A hands-on workshop building an MCP-powered agent that watches CI/CD pipelines, plus a short talk in the morning session.",
-        link: "https://www.tapost.org/"
+        link: "https://www.tapost.org/paula-bassaganas-odena/",
+        logo: "/images/tapost_logo.webp"
     },
     {
         date: "May 11-14, 2027",
@@ -286,6 +289,18 @@ export const testimonialsData: TestimonialItem[] = [
     },
     {
         quote: "Utilized very well the lore and the code parts to teach a modern architecture. Even though I am a beginner in coding I could understand and follow through.",
+        author: "Tutorial attendee",
+        role: "Tutorial feedback",
+        company: "HUSTEF 2026"
+    },
+    {
+        quote: "I liked the comparison to Lord of the Rings as it was easier to retain and understand the information.",
+        author: "Tutorial attendee",
+        role: "Tutorial feedback",
+        company: "HUSTEF 2026"
+    },
+    {
+        quote: "The story (LOTR) helped a lot to understand the workings of the agents, orchestrator and MCP servers.",
         author: "Tutorial attendee",
         role: "Tutorial feedback",
         company: "HUSTEF 2026"
