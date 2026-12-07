@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import type { TimelineItem } from '@/data/timeline-data';
+import type { SessionFeedback, TimelineItem } from '@/data/timeline-data';
+import { itemSessions } from '@/lib/timeline';
 import { isLogo } from '@/lib/images';
 import { FaQuoteLeft, FaMicrophone, FaLaptopCode, FaChevronLeft, FaChevronRight, FaChevronDown, FaChevronUp, FaStar } from 'react-icons/fa';
 
@@ -15,11 +16,34 @@ interface TimelineProps {
 
 type Filter = 'all' | 'experience' | 'speaking';
 
-/** Strip the organiser's session code from a feedback title ("Tut D - Real Title"). */
-function sessionTitle(item: TimelineItem): string | null {
-    const title = item.feedback?.award?.title;
-    if (!title) return null;
-    return title.replace(/^(tut(orial)?\.?\s*[a-z0-9]*|session\s*[a-z0-9]*)\s*[-–—]\s*/i, '').trim();
+/** The rating chip and standout quote for one session. */
+function FeedbackBox({ feedback }: { feedback: SessionFeedback }) {
+    return (
+        <div className="rounded-xl border border-purple-100 bg-purple-50/60 p-4 sm:p-5">
+            {feedback.award && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-ink-950 px-2.5 py-1.5 font-mono text-sm font-semibold text-white">
+                        <FaStar className="h-3.5 w-3.5 text-amber-400" />
+                        {feedback.award.averageRating.toFixed(2)}
+                        <span className="text-white/50">/{feedback.award.maxRating ?? 5}</span>
+                    </span>
+                    <span className="text-sm font-semibold text-purple-900">
+                        {feedback.award.category}
+                        {feedback.award.rank && ` · ${feedback.award.rank} place`}
+                    </span>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-purple-700/80">
+                        {feedback.award.respondents} respondents
+                    </span>
+                </div>
+            )}
+
+            {feedback.quote && (
+                <blockquote className={`${feedback.award ? 'mt-3 ' : ''}border-l-2 border-purple-400 pl-3 text-sm italic leading-relaxed text-ink-700`}>
+                    &ldquo;{feedback.quote}&rdquo;
+                </blockquote>
+            )}
+        </div>
+    );
 }
 
 export default function Timeline({ items }: TimelineProps) {
@@ -94,7 +118,10 @@ export default function Timeline({ items }: TimelineProps) {
 
                         const photos = item.photos?.length ? item.photos : item.photo ? [item.photo] : [];
                         const current = photoIndices[index] ?? 0;
-                        const talk = item.talk ?? sessionTitle(item);
+                        const sessions = itemSessions(item);
+                        // One session reads as before: its title under the heading. Several are listed below the description.
+                        const single = sessions.length === 1 ? sessions[0] : null;
+                        const talk = single?.talk;
                         const heading = item.role ?? item.title;
 
                         return (
@@ -132,33 +159,29 @@ export default function Timeline({ items }: TimelineProps) {
                                         </p>
 
                                         {/* Award + audience feedback */}
-                                        {isSpeaking && item.feedback && (
-                                            <div className="mt-5 rounded-xl border border-purple-100 bg-purple-50/60 p-4 sm:p-5">
-                                                {item.feedback.award && (
-                                                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                                                        <span className="inline-flex items-center gap-1.5 rounded-lg bg-ink-950 px-2.5 py-1.5 font-mono text-sm font-semibold text-white">
-                                                            <FaStar className="h-3.5 w-3.5 text-amber-400" />
-                                                            {item.feedback.award.averageRating.toFixed(2)}
-                                                            <span className="text-white/50">
-                                                                /{item.feedback.award.maxRating ?? 5}
-                                                            </span>
-                                                        </span>
-                                                        <span className="text-sm font-semibold text-purple-900">
-                                                            {item.feedback.award.category}
-                                                            {item.feedback.award.rank && ` · ${item.feedback.award.rank} place`}
-                                                        </span>
-                                                        <span className="font-mono text-[11px] uppercase tracking-wider text-purple-700/80">
-                                                            {item.feedback.award.respondents} respondents
-                                                        </span>
-                                                    </div>
-                                                )}
-
-                                                {item.feedback.quote && (
-                                                    <blockquote className="mt-3 border-l-2 border-purple-400 pl-3 text-sm italic leading-relaxed text-ink-700">
-                                                        &ldquo;{item.feedback.quote}&rdquo;
-                                                    </blockquote>
-                                                )}
+                                        {single?.feedback && (
+                                            <div className="mt-5">
+                                                <FeedbackBox feedback={single.feedback} />
                                             </div>
+                                        )}
+                                        {sessions.length > 1 && (
+                                            <ul className="mt-5 space-y-5">
+                                                {sessions.map((session) => (
+                                                    <li key={session.talk}>
+                                                        {session.format && (
+                                                            <p className="font-mono text-[11px] uppercase tracking-wider text-ink-500">
+                                                                {session.format}
+                                                            </p>
+                                                        )}
+                                                        <p className="mt-1 text-sm font-semibold text-purple-700">{session.talk}</p>
+                                                        {session.feedback && (
+                                                            <div className="mt-3">
+                                                                <FeedbackBox feedback={session.feedback} />
+                                                            </div>
+                                                        )}
+                                                    </li>
+                                                ))}
+                                            </ul>
                                         )}
 
                                         {item.tags && item.tags.length > 0 && (

@@ -49,6 +49,15 @@ export const upcomingEventsData: EventItem[] = [
         country: "Latvia",
         description: "One Agent to Watch Them All: Building an AI Test Monitor. A hands-on workshop building an MCP-powered agent that watches CI/CD pipelines, plus a short talk in the morning session.",
         link: "https://www.tapost.org/"
+    },
+    {
+        date: "May 11-14, 2027",
+        title: "EuroSTAR 2027",
+        location: "Copenhagen, Denmark",
+        city: "Copenhagen",
+        country: "Denmark",
+        description: "The Return of the Tester: Orchestrating the AI Rebel Fleet. Full-day tutorial with Charly Koch on 11 May: a fleet of small, specialised AI agents for planning, Playwright tests and review, with the tester as the commander.",
+        link: "https://conference.eurostarsoftwaretesting.com/event/2027/the-return-of-the-tester-orchestrating-the-ai-rebel-fleet/"
     }
 ];
 

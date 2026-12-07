@@ -1,4 +1,4 @@
-import { timelineData, type TimelineItem } from '@/data/timeline-data';
+import { timelineData, type Session, type TimelineItem } from '@/data/timeline-data';
 import { upcomingEventsData } from '@/data/additional-data';
 
 const MONTHS = [
@@ -24,6 +24,23 @@ export function pastTimelineItems(now = new Date()): TimelineItem[] {
     return timelineData
         .filter((item) => timelineDateValue(item.date) <= nowValue(now))
         .sort((a, b) => timelineDateValue(b.date) - timelineDateValue(a.date));
+}
+
+/** Strip the organiser's session code from a feedback title ("Tut D - Real Title"). */
+function sessionTitle(title: string): string {
+    return title.replace(/^(tut(orial)?\.?\s*[a-z0-9]*|session\s*[a-z0-9]*)\s*[-–—]\s*/i, '').trim();
+}
+
+/**
+ * The sessions of a speaking entry: its `sessions` when it lists several, otherwise
+ * one session built from `talk` and `feedback`. Experience entries have none.
+ */
+export function itemSessions(item: TimelineItem): Session[] {
+    if (item.type !== 'speaking') return [];
+    if (item.sessions?.length) return item.sessions;
+    const awardTitle = item.feedback?.award?.title;
+    const talk = item.talk ?? (awardTitle ? sessionTitle(awardTitle) : '');
+    return [{ talk, feedback: item.feedback }];
 }
 
 /** Display names for the organisations behind the role titles. */
@@ -57,8 +74,9 @@ export function siteStats(now = new Date()): SiteStats {
     const experience = past.filter((item) => item.type === 'experience');
     const talks = past.filter((item) => item.type === 'speaking');
 
-    const ratings = talks
-        .map((item) => item.feedback?.award)
+    const sessions = talks.flatMap(itemSessions);
+    const ratings = sessions
+        .map((session) => session.feedback?.award)
         .filter((award): award is NonNullable<typeof award> => Boolean(award));
 
     // Ratings are collected on different scales (out of 5 or out of 10), so
@@ -96,7 +114,7 @@ export function siteStats(now = new Date()): SiteStats {
 
     return {
         yearsExperience,
-        talksDelivered: talks.length,
+        talksDelivered: sessions.length,
         upcomingTalks: upcomingEventsData.length,
         averageRating,
         ratedBy: ratings.reduce((sum, a) => sum + a.respondents, 0),

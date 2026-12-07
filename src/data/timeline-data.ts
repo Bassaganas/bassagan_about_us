@@ -1,3 +1,26 @@
+/** A delegate rating for one session, as the organiser reported it. */
+export type SessionAward = {
+    category: string;
+    title: string;
+    averageRating: number;
+    respondents: number;
+    rank?: string; // e.g., "2nd"
+    maxRating?: number; // Maximum rating scale (default: 5)
+};
+
+export type SessionFeedback = {
+    award?: SessionAward;
+    quote?: string; // A standout quote from the feedback
+};
+
+/** One session at a conference, for entries that hold more than one. */
+export type Session = {
+    talk: string;
+    /** Shown as a small label above the session, e.g. "Tutorial" or "Track talk". */
+    format?: string;
+    feedback?: SessionFeedback;
+};
+
 export type TimelineItem = {
     date: string;
     title: string;
@@ -9,6 +32,12 @@ export type TimelineItem = {
     company?: string;
     /** Speaking entries: the session title, shown under the conference name. */
     talk?: string;
+    /**
+     * Speaking entries with several sessions at the same conference (a tutorial and a
+     * talk, say). When present it replaces `talk` and `feedback`, and each session
+     * counts as a talk delivered and carries its own rating.
+     */
+    sessions?: Session[];
     /** Speaking entries: the city and country, listed in the hero and counted as reach. */
     city?: string;
     country?: string;
@@ -25,17 +54,7 @@ export type TimelineItem = {
     };
     photo?: string; // Single photo (for backward compatibility)
     photos?: string[]; // Multiple photos (takes precedence over photo if both are present)
-    feedback?: {
-        award?: {
-            category: string;
-            title: string;
-            averageRating: number;
-            respondents: number;
-            rank?: string; // e.g., "2nd"
-            maxRating?: number; // Maximum rating scale (default: 5)
-        };
-        quote?: string; // A standout quote from the feedback
-    };
+    feedback?: SessionFeedback;
 };
 
 export const timelineData: TimelineItem[] = [
@@ -45,48 +64,43 @@ export const timelineData: TimelineItem[] = [
         title: "AutomationSTAR 2026",
         city: "Antwerp",
         country: "Belgium",
-        talk: "One Agent to Watch Them All: Building an AI Test Monitor",
-        description: "Hands-on tutorial building an agent with Model Context Protocols that watches CI/CD pipelines and explains failing builds. Once all delegate votes were in, it was the top-rated tutorial of the conference.",
+        description: "Two sessions on agents and the Model Context Protocol: a hands-on tutorial building an agent that watches CI/CD pipelines and explains failing builds, which was the top-rated tutorial of the conference once all delegate votes were in, and a track talk on what MCP means for testers.",
         type: 'speaking',
-        tags: ["Conference", "Tutorial", "AI Agents", "MCP", "CI/CD"],
+        tags: ["Conference", "Tutorial", "Talk", "AI Agents", "MCP", "CI/CD"],
         link: {
             url: "https://automation.eurostarsoftwaretesting.com/conference/2026/programme/",
             label: "View Conference Programme"
         },
-        feedback: {
-            award: {
-                category: "Top-Rated Tutorial",
-                title: "Tut B - One Agent to Watch Them All: Building an AI Test Monitor",
-                averageRating: 9.33,
-                respondents: 18,
-                maxRating: 10
+        sessions: [
+            {
+                talk: "One Agent to Watch Them All: Building an AI Test Monitor",
+                format: "Tutorial",
+                feedback: {
+                    award: {
+                        category: "Top-Rated Tutorial",
+                        title: "Tut B - One Agent to Watch Them All: Building an AI Test Monitor",
+                        averageRating: 9.33,
+                        respondents: 18,
+                        maxRating: 10
+                    },
+                    quote: "The tutorial was very well prepared and structured. The topic was explained in a clear, engaging, and entertaining way. I especially enjoyed the humorous Lord of the Rings references. Overall, it was a great tutorial: informative, engaging, and fun!"
+                }
             },
-            quote: "The tutorial was very well prepared and structured. The topic was explained in a clear, engaging, and entertaining way. I especially enjoyed the humorous Lord of the Rings references. Overall, it was a great tutorial: informative, engaging, and fun!"
-        }
-    },
-    {
-        date: "November 2026",
-        title: "AutomationSTAR 2026",
-        city: "Antwerp",
-        country: "Belgium",
-        talk: "Speak Friend and Enter: What Testers Need to Know About MCPs",
-        description: "Track talk on what the Model Context Protocol means for testers: how agents reach real tools through MCP servers, and what to test once they do.",
-        type: 'speaking',
-        tags: ["Conference", "Talk", "MCP", "AI Agents"],
-        link: {
-            url: "https://automation.eurostarsoftwaretesting.com/conference/2026/programme/",
-            label: "View Conference Programme"
-        },
-        feedback: {
-            award: {
-                category: "Outstanding",
-                title: "T6 - Speak Friend and Enter: What Testers Need to Know About MCPs",
-                averageRating: 9.43,
-                respondents: 14,
-                maxRating: 10
-            },
-            quote: "Always love your talks. Inspired me to change some of our running experiments and I will most definitely run a few sessions using testingfantasy.com for my team."
-        }
+            {
+                talk: "Speak Friend and Enter: What Testers Need to Know About MCPs",
+                format: "Track talk",
+                feedback: {
+                    award: {
+                        category: "Outstanding",
+                        title: "T6 - Speak Friend and Enter: What Testers Need to Know About MCPs",
+                        averageRating: 9.43,
+                        respondents: 14,
+                        maxRating: 10
+                    },
+                    quote: "Always love your talks. Inspired me to change some of our running experiments and I will most definitely run a few sessions using testingfantasy.com for my team."
+                }
+            }
+        ]
     },
     {
         date: "October 2026",
@@ -98,8 +112,8 @@ export const timelineData: TimelineItem[] = [
         type: 'speaking',
         tags: ["Conference", "Talk", "Generative AI", "RAG"],
         link: {
-            url: "https://www.vlctesting.es/programa",
-            label: "View Conference Programme"
+            url: "https://vlctesting.es/ponencia/testus-patronus-no-es-magia-es-ia-con-contexto/",
+            label: "View Session Details"
         }
     },
     {
