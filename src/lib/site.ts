@@ -9,4 +9,4 @@ export const SITE_TITLE =
  * truncating it mid-sentence.
  */
 export const SITE_DESCRIPTION =
-    'Functional Architect for AI in the software development lifecycle, founder of Testing Fantasy, and award-winning speaker on test automation and AI.';
+    'Functional Architect for AI in the software development lifecycle, founder of Testing Fantasy, and international speaker on test automation and AI with top-rated tutorials at EuroSTAR and AutomationSTAR.';

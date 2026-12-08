@@ -287,7 +287,7 @@ export const timelineData: TimelineItem[] = [
         title: "Founder - Testing Fantasy",
         role: "Founder",
         company: "Testing Fantasy",
-        description: "Testing Fantasy is a world-class learning experience for adults, built on one idea: curiosity is the only real glue between learning and long-term memory. Every workshop is a story and a quest, and every chapter teaches a real skill: test design, risk thinking, automation, AI in the SDLC. I design the worlds and the quests, build the material, and deliver the workshops for teams, conferences and public cohorts.",
+        description: "Testing Fantasy is a learning experience for adults, built on one idea: curiosity is the only real glue between learning and long-term memory. Every workshop is a story and a quest, and every chapter teaches a real skill: test design, risk thinking, automation, AI in the SDLC. I design the worlds and the quests, build the material, and deliver the workshops for teams, conferences and public cohorts.",
         type: 'experience',
         tags: ["Founder", "Learning Design", "Workshops", "Test Design", "Risk Thinking", "AI in the SDLC", "Teaching"],
         link: {

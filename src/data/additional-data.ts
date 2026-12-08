@@ -354,7 +354,7 @@ export const testimonialsData: TestimonialItem[] = [
         company: "Roche Diagnostics"
     },
     {
-        quote: "Thank you for your Tutroial Yesterday, it was awesome",
+        quote: "Thank you for your Tutorial Yesterday, it was awesome",
         author: "Marcus Daratha",
         role: "Test Engineer",
         company: "PROGNOST"
