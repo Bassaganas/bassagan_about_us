@@ -37,8 +37,9 @@ export default function Hero({ stats }: HeroProps) {
             <div className="shell relative">
                 <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
                     <div className="max-w-2xl">
-                        {/* The role line, set exactly as the brand guide specifies. */}
-                        <p className="eyebrow">Functional Architect · AI in SDLC</p>
+                        {/* What she does in words people search for; the formal title, Functional
+                            Architect, stays on the role in the journey. */}
+                        <p className="eyebrow">Developer Platform · AI in the SDLC</p>
 
                         {/* The ñ carries the coral of the tilde mark. */}
                         <div className="mt-5 flex items-center gap-4">
