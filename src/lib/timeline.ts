@@ -1,4 +1,4 @@
-import { timelineData, type Session, type TimelineItem } from '@/data/timeline-data';
+import { timelineData, type Session, type SessionAward, type TimelineItem } from '@/data/timeline-data';
 import { upcomingEventsData } from '@/data/additional-data';
 
 const MONTHS = [
@@ -50,6 +50,20 @@ const COMPANY_BRANDS: Record<string, string> = {
     'SCRM Lidl International Hub': 'Lidl',
 };
 
+/**
+ * A rating is a recognition (counted as an award) only when the organiser ranked
+ * the session: a placing such as "2nd", or a "Best..." or "Top-Rated..." label.
+ * Plain attendee scores are ratings, not awards.
+ */
+export function isRecognition(award: SessionAward): boolean {
+    return Boolean(award.rank) || /\b(best|top-rated)\b/i.test(award.category);
+}
+
+/** A rating converted to a 5 point scale, so every session reads on the same scale. */
+export function ratingOutOfFive(award: SessionAward): number {
+    return (award.averageRating / (award.maxRating ?? 5)) * 5;
+}
+
 export function companyBrand(company: string): string {
     return COMPANY_BRANDS[company] ?? company;
 }
@@ -62,10 +76,12 @@ export type SiteStats = {
     ratedBy: number;
     awards: number;
     companies: string[];
-    /** Countries where a talk has been delivered or is already booked. */
+    /** Countries where a talk has already been delivered. */
     countries: string[];
-    /** Cities where a talk has been delivered or is already booked, oldest first. */
+    /** Cities where a talk has already been delivered, oldest first. */
     cities: { city: string; country: string }[];
+    /** The next booked conference, if any. */
+    nextEvent: { title: string; date: string } | null;
 };
 
 /** Headline numbers for the hero and the feedback section, all derived from src/data. */
@@ -82,7 +98,7 @@ export function siteStats(now = new Date()): SiteStats {
     // Ratings are collected on different scales (out of 5 or out of 10), so
     // normalise every one of them to a 5 point scale before averaging.
     const averageRating = ratings.length
-        ? ratings.reduce((sum, a) => sum + (a.averageRating / (a.maxRating ?? 5)) * 5, 0) / ratings.length
+        ? ratings.reduce((sum, a) => sum + ratingOutOfFive(a), 0) / ratings.length
         : null;
 
     const startValues = experience.map((item) => timelineDateValue(item.date));
@@ -96,12 +112,9 @@ export function siteStats(now = new Date()): SiteStats {
         if (brand && !companies.includes(brand)) companies.push(brand);
     }
 
-    // Reach covers both delivered talks and conferences already booked. `talks` is
-    // newest first, so reverse it to read as a tour that ends on what is next.
-    const stops = [
-        ...[...talks].reverse().map((item) => ({ city: item.city, country: item.country })),
-        ...upcomingEventsData.map((event) => ({ city: event.city, country: event.country })),
-    ];
+    // Reach counts only talks already delivered; booked conferences have their own
+    // section. `talks` is newest first, so reverse it to read oldest first.
+    const stops = [...talks].reverse().map((item) => ({ city: item.city, country: item.country }));
 
     const countries: string[] = [];
     const cities: { city: string; country: string }[] = [];
@@ -118,9 +131,12 @@ export function siteStats(now = new Date()): SiteStats {
         upcomingTalks: upcomingEventsData.length,
         averageRating,
         ratedBy: ratings.reduce((sum, a) => sum + a.respondents, 0),
-        awards: ratings.length,
+        awards: ratings.filter(isRecognition).length,
         companies,
         countries,
         cities,
+        nextEvent: upcomingEventsData[0]
+            ? { title: upcomingEventsData[0].title, date: upcomingEventsData[0].date }
+            : null,
     };
 }

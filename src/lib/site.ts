@@ -2,11 +2,11 @@
 export const SITE_URL = 'https://bassagan.com';
 
 export const SITE_TITLE =
-    'Paula Bassagañas | Functional Architect & International Speaker';
+    'Paula Bassagañas | Developer Platform & AI in the SDLC, Speaker';
 
 /**
  * Kept under ~155 characters so search engines show it whole rather than
  * truncating it mid-sentence.
  */
 export const SITE_DESCRIPTION =
-    'Functional Architect for AI in the software development lifecycle, founder of Testing Fantasy, and award-winning speaker on test automation and AI.';
+    'Developer platform and AI in the SDLC for 2,000 developers at Boehringer Ingelheim. Top-rated EuroSTAR and AutomationSTAR speaker, founder of Testing Fantasy.';

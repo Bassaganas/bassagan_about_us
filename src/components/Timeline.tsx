@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import type { SessionFeedback, TimelineItem } from '@/data/timeline-data';
-import { itemSessions } from '@/lib/timeline';
+import { itemSessions, ratingOutOfFive } from '@/lib/timeline';
 import { isLogo } from '@/lib/images';
 import { FaQuoteLeft, FaMicrophone, FaLaptopCode, FaChevronLeft, FaChevronRight, FaChevronDown, FaChevronUp, FaStar } from 'react-icons/fa';
 
@@ -24,8 +24,8 @@ function FeedbackBox({ feedback }: { feedback: SessionFeedback }) {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <span className="inline-flex items-center gap-1.5 rounded-lg bg-ink-950 px-2.5 py-1.5 font-mono text-sm font-semibold text-white">
                         <FaStar className="h-3.5 w-3.5 text-amber-400" />
-                        {feedback.award.averageRating.toFixed(2)}
-                        <span className="text-white/50">/{feedback.award.maxRating ?? 5}</span>
+                        {ratingOutOfFive(feedback.award).toFixed(2)}
+                        <span className="text-white/50">/5</span>
                     </span>
                     <span className="text-sm font-semibold text-purple-900">
                         {feedback.award.category}
@@ -33,6 +33,8 @@ function FeedbackBox({ feedback }: { feedback: SessionFeedback }) {
                     </span>
                     <span className="font-mono text-[11px] uppercase tracking-wider text-purple-700/80">
                         {feedback.award.respondents} respondents
+                        {(feedback.award.maxRating ?? 5) !== 5 &&
+                            ` · ${feedback.award.averageRating.toFixed(2)}/${feedback.award.maxRating} on the organiser's form`}
                     </span>
                 </div>
             )}
@@ -95,7 +97,7 @@ export default function Timeline({ items }: TimelineProps) {
                             }`}
                     >
                         {label}
-                        <span className={`font-mono text-[11px] ${filter === id ? 'text-white/60' : 'text-ink-400'}`}>
+                        <span className={`font-mono text-[11px] ${filter === id ? 'text-white/60' : 'text-ink-500'}`}>
                             {counts[id]}
                         </span>
                     </button>
@@ -325,7 +327,7 @@ export default function Timeline({ items }: TimelineProps) {
                             >
                                 <FaChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
                             </button>
-                            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-400">
+                            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-500">
                                 {remaining} more
                             </span>
                         </div>
@@ -342,7 +344,7 @@ export default function Timeline({ items }: TimelineProps) {
                         >
                             <FaChevronUp className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" />
                         </button>
-                        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-400">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-500">
                             Collapse
                         </span>
                     </div>

@@ -31,7 +31,7 @@ export default function Testimonials({ testimonials, stats }: TestimonialsProps)
             label: 'Average rating across rated sessions',
         },
         { value: `${stats.ratedBy}`, suffix: '', label: 'Conference delegates who scored them' },
-        { value: `${stats.awards}`, suffix: '', label: 'Award-listed tutorials' },
+        { value: `${stats.awards}`, suffix: '', label: 'Sessions ranked best or top-rated' },
     ];
 
     return (
@@ -118,7 +118,7 @@ export default function Testimonials({ testimonials, stats }: TestimonialsProps)
                                 </span>
                                 <div className="min-w-0">
                                     <p className="text-sm font-semibold text-white">{testimonial.author}</p>
-                                    <p className="text-xs leading-snug text-ink-400">
+                                    <p className="text-xs leading-snug text-ink-500">
                                         {testimonial.role}
                                         {testimonial.company && ` · ${testimonial.company}`}
                                     </p>

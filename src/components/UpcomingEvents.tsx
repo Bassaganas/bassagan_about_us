@@ -95,7 +95,7 @@ export default function UpcomingEvents({ events }: UpcomingEventsProps) {
                                             </svg>
                                         </a>
                                     ) : (
-                                        <span className="font-mono text-xs uppercase tracking-wider text-ink-400">
+                                        <span className="font-mono text-xs uppercase tracking-wider text-ink-500">
                                             Details coming soon
                                         </span>
                                     )}

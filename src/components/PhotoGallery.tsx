@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { PhotoItem } from '@/data/additional-data';
 import { isLogo } from '@/lib/images';
@@ -11,23 +11,15 @@ type PhotoGalleryProps = {
 };
 
 const PHOTOS_PER_PAGE = 8;
-const AUTO_ROTATE_INTERVAL = 6000;
 
 export default function PhotoGallery({ photos }: PhotoGalleryProps) {
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [isPaused, setIsPaused] = useState(false);
 
     const totalPages = Math.ceil(photos.length / PHOTOS_PER_PAGE);
     const currentPhotos = photos.slice(currentIndex * PHOTOS_PER_PAGE, currentIndex * PHOTOS_PER_PAGE + PHOTOS_PER_PAGE);
 
-    useEffect(() => {
-        if (isPaused || totalPages <= 1) return;
-        const interval = setInterval(() => setCurrentIndex((prev) => (prev + 1) % totalPages), AUTO_ROTATE_INTERVAL);
-        return () => clearInterval(interval);
-    }, [isPaused, totalPages]);
-
+    // No auto-rotation: pages change only when the reader asks (WCAG 2.2.2).
     const step = (delta: number) => {
-        setIsPaused(true);
         setCurrentIndex((prev) => (prev + delta + totalPages) % totalPages);
     };
 
@@ -72,8 +64,6 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
 
                 <ul
                     className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"
-                    onMouseEnter={() => setIsPaused(true)}
-                    onFocus={() => setIsPaused(true)}
                 >
                     {currentPhotos.map((photo) => (
                         <li
@@ -92,28 +82,21 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
                                             : 'object-cover transition-transform duration-500 group-hover:scale-105'
                                     }
                                 />
-                                {!isLogo(photo.src) && (
-                                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/85 via-ink-950/30 to-transparent p-3 pt-8">
-                                        <p className="text-[11px] font-medium leading-snug text-white sm:text-xs">
-                                            {photo.caption}
-                                        </p>
-                                        {photo.link && (
-                                            <a
-                                                href={photo.link.url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-coral-300 transition-colors hover:text-coral-200"
-                                            >
-                                                {photo.link.label}
-                                                <FaExternalLinkAlt className="h-2.5 w-2.5" />
-                                            </a>
-                                        )}
-                                    </div>
-                                )}
-                                {isLogo(photo.src) && (
-                                    <p className="absolute inset-x-0 bottom-0 border-t border-ink-100 bg-white/95 p-2 text-center text-[11px] font-medium text-ink-600">
-                                        {photo.caption}
-                                    </p>
+                            </div>
+                            {/* Caption under the photo, not over it, so it never covers
+                                slides or posters and the link stays readable. */}
+                            <div className="border-t border-ink-100 p-3">
+                                <p className="text-xs font-medium leading-snug text-ink-700">{photo.caption}</p>
+                                {photo.link && (
+                                    <a
+                                        href={photo.link.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-coral-700 transition-colors hover:text-coral-800"
+                                    >
+                                        {photo.link.label}
+                                        <FaExternalLinkAlt className="h-2.5 w-2.5" aria-hidden="true" />
+                                    </a>
                                 )}
                             </div>
                         </li>
@@ -126,10 +109,7 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
                             <button
                                 key={pageIndex}
                                 type="button"
-                                onClick={() => {
-                                    setIsPaused(true);
-                                    setCurrentIndex(pageIndex);
-                                }}
+                                onClick={() => setCurrentIndex(pageIndex)}
                                 className="flex h-8 items-center px-1"
                                 aria-label={`Go to photo set ${pageIndex + 1}`}
                                 aria-current={pageIndex === currentIndex}

@@ -20,7 +20,7 @@ export default function Hero({ stats }: HeroProps) {
     return (
         <section
             id="about"
-            className="snap-section relative overflow-hidden bg-white pb-8 pt-28 sm:pb-10 sm:pt-32 lg:pt-36"
+            className="snap-section relative overflow-hidden bg-white pb-8 pt-24 sm:pb-10 sm:pt-32 lg:min-h-screen lg:pt-36"
         >
             {/* Soft brand wash + engineering dot grid, faded out so the section
                 blends into the one below instead of ending on a hard line. */}
@@ -37,13 +37,28 @@ export default function Hero({ stats }: HeroProps) {
             <div className="shell relative">
                 <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
                     <div className="max-w-2xl">
-                        {/* The role line, set exactly as the brand guide specifies. */}
-                        <p className="eyebrow">Functional Architect · AI in SDLC</p>
+                        {/* What she does in words people search for; the formal title, Functional
+                            Architect, stays on the role in the journey. */}
+                        <p className="eyebrow">Developer Platform · AI in the SDLC</p>
 
                         {/* The ñ carries the coral of the tilde mark. */}
-                        <h1 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight text-ink-950 sm:text-5xl lg:text-6xl">
-                            Paula Bassaga<span className="text-coral-600">ñ</span>as
-                        </h1>
+                        <div className="mt-5 flex items-center gap-4">
+                            {/* On phones the portrait sits beside the name, so the first
+                                screen still reaches the call to action. */}
+                            <div className="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-full border-2 border-white shadow-card sm:hidden">
+                                <Image
+                                    src="/images/Paula_Bassaganas_Odena.webp"
+                                    alt=""
+                                    fill
+                                    sizes="64px"
+                                    priority
+                                    className="object-cover"
+                                />
+                            </div>
+                            <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-ink-950 sm:text-5xl lg:text-6xl">
+                                Paula Bassaga<span className="text-coral-600">ñ</span>as
+                            </h1>
+                        </div>
 
                         <div className="mt-4 flex flex-wrap items-center gap-2">
                             <span className="chip border-purple-200 bg-purple-50 text-purple-700">International speaker</span>
@@ -63,19 +78,19 @@ export default function Hero({ stats }: HeroProps) {
                             <span className="chip border-ink-200 bg-ink-50 text-ink-600">University teacher</span>
                         </div>
 
-                        <p className="mt-6 text-base leading-relaxed text-ink-600 sm:text-lg">
+                        <p className="mt-5 text-base leading-relaxed text-ink-600 sm:mt-6 sm:text-lg">
                             I lead the Enterprise Development Platform and the adoption of AI across the
                             software development lifecycle at Boehringer Ingelheim, for around 2,000
                             developers. I also founded Testing Fantasy, where people learn testing through
                             stories and quests instead of slides.
                         </p>
 
-                        <p className="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">
+                        <p className="mt-3 text-base leading-relaxed text-ink-600 sm:mt-4 sm:text-lg">
                             The question I care about is the one testing taught me years ago: not how fast
                             we can build, but how we keep trusting what we build.
                         </p>
 
-                        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                        <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
                             <Link href="#events" className="btn btn-primary">
                                 See where I&rsquo;m speaking
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -89,7 +104,7 @@ export default function Hero({ stats }: HeroProps) {
 
                         {stats.companies.length > 0 && (
                             <div className="mt-10">
-                                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-400">
+                                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-500">
                                     Experience with
                                 </p>
                                 <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -104,7 +119,7 @@ export default function Hero({ stats }: HeroProps) {
 
                     </div>
 
-                    <div className="order-first flex justify-center lg:order-none lg:justify-end">
+                    <div className="order-first hidden justify-center sm:flex lg:order-none lg:justify-end">
                         <div className="relative">
                             <div
                                 className="absolute -inset-3 rounded-full bg-gradient-to-br from-coral-200/60 via-orange-100/60 to-purple-100/50 blur-xl"
@@ -115,21 +130,25 @@ export default function Hero({ stats }: HeroProps) {
                                     src="/images/Paula_Bassaganas_Odena.webp"
                                     alt="Paula Bassagañas"
                                     fill
-                                    sizes="(max-width: 640px) 208px, (max-width: 1024px) 256px, 320px"
+                                    sizes="(max-width: 1024px) 256px, 320px"
                                     priority
                                     className="object-cover"
                                 />
                             </div>
 
-                            <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-ink-100 bg-white px-4 py-2 shadow-card lg:left-auto lg:right-0 lg:translate-x-0">
-                                <span className="flex items-center gap-2 text-xs font-medium text-ink-700">
-                                    <span className="relative flex h-2 w-2">
-                                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                            {/* Points to the next booked conference rather than a status
+                                badge, which read like LinkedIn's "Open to work". */}
+                            {stats.nextEvent && (
+                                <Link
+                                    href="#events"
+                                    className="absolute -bottom-3 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full border border-ink-100 bg-white px-4 py-2 shadow-card transition-colors duration-200 hover:border-coral-300 sm:block lg:left-auto lg:right-0 lg:translate-x-0"
+                                >
+                                    <span className="flex items-center gap-2 text-xs font-medium text-ink-700">
+                                        <span className="h-2 w-2 rounded-full bg-coral-500" aria-hidden="true" />
+                                        Next: {stats.nextEvent.title}
                                     </span>
-                                    Open to connect
-                                </span>
-                            </div>
+                                </Link>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -153,10 +172,10 @@ export default function Hero({ stats }: HeroProps) {
                         ))}
                     </dl>
 
-                    {/* Oldest first, so the row ends on what is booked next. */}
+                    {/* Delivered talks only, oldest first. */}
                     {stats.cities.length > 0 && (
                         <div className="flex flex-col gap-3 border-t border-ink-100 bg-ink-50/60 px-5 py-4 sm:flex-row sm:items-center sm:gap-5 sm:px-6">
-                            <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-400">
+                            <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-500">
                                 On stage in
                             </p>
                             <ul className="flex flex-wrap gap-2">

@@ -68,7 +68,7 @@ export default function ContactSection() {
                                     <FaEnvelope className="h-4 w-4" />
                                 </span>
                                 <div className="min-w-0">
-                                    <p className="text-xs font-medium uppercase tracking-wider text-ink-400">Email</p>
+                                    <p className="text-xs font-medium uppercase tracking-wider text-ink-500">Email</p>
                                     <a
                                         href="mailto:paula.bassaganas@gmail.com"
                                         className="block break-all text-sm font-semibold text-ink-900 transition-colors hover:text-coral-700"
@@ -82,7 +82,7 @@ export default function ContactSection() {
                                     <FaMapMarkerAlt className="h-4 w-4" />
                                 </span>
                                 <div>
-                                    <p className="text-xs font-medium uppercase tracking-wider text-ink-400">Based in</p>
+                                    <p className="text-xs font-medium uppercase tracking-wider text-ink-500">Based in</p>
                                     <p className="text-sm font-semibold text-ink-900">Biberach an der Riss, Germany</p>
                                 </div>
                             </li>
@@ -91,7 +91,7 @@ export default function ContactSection() {
                                     <FaMagic className="h-4 w-4" />
                                 </span>
                                 <div>
-                                    <p className="text-xs font-medium uppercase tracking-wider text-ink-400">Workshops</p>
+                                    <p className="text-xs font-medium uppercase tracking-wider text-ink-500">Workshops</p>
                                     <a
                                         href="https://testingfantasy.com"
                                         target="_blank"
